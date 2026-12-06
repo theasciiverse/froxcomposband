@@ -240,7 +240,7 @@ See <link:objects.txt#InscriptionAbbrev> for item attribute abbreviations.
 
 <color:keyword>permanent curse</color>: An item curse that can only be removed with Mundanity. Other curses on an item with a permanent curse may still be removable.
 
-<color:keyword>personality</color>: A character attribute, selected at character creation and unchangeable during the game. Each personality gives its own set of bonuses and maluses to your character, and many also have special effects like the chaos patrons on Chaotic or the aggravation on Sexy.
+<color:keyword>personality</color>: A character attribute, selected at character creation and unchangeable during the game. Each personality gives its own set of bonuses and maluses to your character, and many also have special effects like the chaos patrons on Chaotic.
 
 <color:keyword>pet</color>: A friendly monster you can give commands to.
 
