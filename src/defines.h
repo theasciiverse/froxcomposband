@@ -149,7 +149,7 @@
 #define PY_NAME_LEN 22
 
 /* Hallucination stuff */
-#define MAX_SILLY_ATTACK 65
+#define MAX_SILLY_ATTACK 59
 
 #define MAX_SPELLS            70 /* Possessing a GCAWDL gives 62 spells (and about 25 powers)! */
 

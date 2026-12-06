@@ -2820,7 +2820,6 @@ cptr silly_attacks[MAX_SILLY_ATTACK] =
     "misses",
     "shrinks",
 
-    "emasculates",
     "evaporates",
     "solidifies",
     "digitizes",
@@ -2834,7 +2833,6 @@ cptr silly_attacks[MAX_SILLY_ATTACK] =
 
     "falsifies",
     "disbelieves",
-    "molests",
     "pusupusu",
     "wipes",
 
@@ -2842,13 +2840,11 @@ cptr silly_attacks[MAX_SILLY_ATTACK] =
     "decomposes",
     "eats",
     "drinks",
-    "disrobes",
 
     "minimizes",
     "sits on",
     "decompresses",
     "pulverises",
-    "gropes",
 
     "dismembers",
     "sneezes at",
@@ -2870,12 +2866,10 @@ cptr silly_attacks[MAX_SILLY_ATTACK] =
 
     "defenestrates",
     "deletes",
-    "caresses",
     "petrifies",
     "nags at",
 
     "discombobulates",
-    "violates",
     "bores",
     "sprays pink paint on",
     "autocorrects",
