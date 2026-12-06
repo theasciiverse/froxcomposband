@@ -8,7 +8,7 @@ static void _kiss_spell(int cmd, variant *res)
     switch (cmd)
     {
     case SPELL_NAME:
-        var_set_string(res, "Kiss");
+        var_set_string(res, "Charm");
         break;
     case SPELL_DESC:
         var_set_string(res, "Attempt to charm an adjacent monster.");
@@ -40,14 +40,8 @@ static void _kiss_spell(int cmd, variant *res)
                 {
                     switch (randint1(10))
                     {
-                    case 1:
-                        msg_format("%^s says 'Impudent Strumpet!'", desc);
-                        break;
                     case 2:
                         msg_format("%^s says 'Ewwww! Gross!!'", desc);
-                        break;
-                    case 3:
-                        msg_format("%^s says 'You ain't my type!'", desc);
                         break;
                     default:
                         msg_format("%^s resists your charms.", desc);
@@ -484,9 +478,9 @@ race_t *demigod_get_race(int psubrace)
             break;
         case DEMIGOD_APHRODITE:
             me.subname = "Aphrodite";
-            me.subdesc = "Aphrodite is the Greek goddess of love, beauty, pleasure, and procreation. "
-                         "You inherit her sex appeal. As such, your pets are more obedient and shopkeepers "
-                         "fawn over you in their efforts to please you. You may kiss monsters and they "
+            me.subdesc = "Aphrodite is the Greek goddess of love and beauty. "
+                         "You inherit her charm. As such, your pets are more obedient and shopkeepers "
+                         "fawn over you in their efforts to please you. You may charm monsters and they "
                          "might even decide to follow you with slavish devotion, though sometimes this "
                          "just angers them.";
             me.stats[A_CHR] += 2;
