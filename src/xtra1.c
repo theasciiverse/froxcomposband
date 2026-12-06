@@ -586,7 +586,6 @@ static void prt_stat(int stat)
 #define BAR_MAUL 138
 #define BAR_KILLING_SPREE 139
 #define BAR_TUNNEL 140
-#define BAR_QUICK_WALK 141
 #define BAR_INVEN_PROT 142
 #define BAR_INVEN_PROT2 143
 #define BAR_WEAPONMASTERY 144
@@ -1312,7 +1311,6 @@ static void prt_status(void)
     if (p_ptr->tim_sustain_chr) ADD_FLG(BAR_SUSTAIN_CHR);
     if (p_ptr->tim_hold_life) ADD_FLG(BAR_HOLD_LIFE);
     if (p_ptr->tim_transcendence) ADD_FLG(BAR_TRANSCENDENCE);
-    if (p_ptr->tim_quick_walk) ADD_FLG(BAR_QUICK_WALK);
     if (p_ptr->tim_inven_prot2) ADD_FLG(BAR_INVEN_PROT2);
     else if (p_ptr->tim_inven_prot) ADD_FLG(BAR_INVEN_PROT);
     if (p_ptr->tim_device_power) ADD_FLG(BAR_DEVICE_POWER);
@@ -3088,6 +3086,8 @@ static void _display_spell_subwindow(doc_ptr doc)
         _display_spellbook(doc);
     else if (has_book_spellcasting && !has_nonbook)
         doc_insert(doc, "No spellbook selected.\n");
+    else if (!has_book_spellcasting && !has_nonbook)
+        doc_insert(doc, "You don't know any spells.\n");
 }
 
 static void fix_spell(void)
@@ -3142,6 +3142,9 @@ static void _fix_message_aux(void)
     if (messages_wrap_width <= 150)
         doc_width = MIN(doc_width, messages_wrap_width);
     doc = doc_alloc(doc_width);
+
+    if (!msg_count())
+        doc_insert(doc, "Messages will appear here.\n");
 
     for (i = MIN(h, msg_count() - 1); i >= 0; i--)
     {
@@ -3307,6 +3310,15 @@ static void fix_monster(void)
             doc_sync_term(doc, doc_range_all(doc), doc_pos_create(0, 0));
             doc_free(doc);
         }
+        else
+        {
+            int y;
+            for (y = 0; y < Term->hgt; y++)
+                Term_erase(0, y, 255);
+            prt("After interacting with a", 0, 0);
+            prt("monster, its known details", 1, 0);
+            prt("will appear here.", 2, 0);
+        }
         /* Fresh */
         Term_fresh();
 
@@ -3337,8 +3349,16 @@ static void fix_object(void)
         /* Activate */
         Term_activate(angband_term[j]);
 
-        /* Display monster race info */
-        if (p_ptr->object_kind_idx) display_koff(p_ptr->object_kind_idx);
+        /* Display object recall info */
+        if (p_ptr->object_kind_idx)
+            display_koff(p_ptr->object_kind_idx);
+        else
+        {
+            Term_clear();
+            prt("After interacting with an", 0, 0);
+            prt("object, its known details", 1, 0);
+            prt("will appear here.", 2, 0);
+        }
 
         /* Fresh */
         Term_fresh();
@@ -4569,8 +4589,6 @@ void calc_bonuses(void)
     if (p_ptr->tim_sustain_con) p_ptr->sustain_con = TRUE;
     if (p_ptr->tim_sustain_chr) p_ptr->sustain_chr = TRUE;
     if (p_ptr->tim_hold_life) p_ptr->hold_life++;
-    if (p_ptr->tim_quick_walk) p_ptr->quick_walk = TRUE;
-
     if (p_ptr->special_attack & ATTACK_ACID)
     {
         add_flag(p_ptr->weapon_info[0].flags, OF_BRAND_ACID);

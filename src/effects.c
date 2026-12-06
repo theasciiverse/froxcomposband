@@ -109,7 +109,7 @@ static int _death_dump_screen_prompt(bool *quick, bool *silent)
         put_str("Toggle quick restart mode with [q]: ", row + 4, 2);
         c_put_str(TERM_ORANGE, "q", row + 4, 34);
         c_put_str(*quick ? TERM_L_GREEN : TERM_RED, *quick ? "ON" : "OFF", row + 4, 38);
-        put_str("To continue to the next death screen, press [n].", row + 6, 2);
+        put_str("To continue to the next death screen, press [n], or tap [Esc] twice.", row + 6, 2);
         c_put_str(TERM_ORANGE, "n", row + 6, 47);
         put_str("Still in denial? Or can't bear to leave without checking out that one last", row + 8, 2);
         put_str("bit of loot to see what you died for? Or simply want to smack that big meanie", row + 9, 2);
@@ -417,7 +417,6 @@ void reset_tim_flags(void)
     p_ptr->tim_sustain_chr = 0;
     p_ptr->tim_hold_life = 0;
     p_ptr->tim_transcendence = 0;
-    p_ptr->tim_quick_walk = 0;
     p_ptr->tim_inven_prot = 0;
     p_ptr->tim_inven_prot2 = 0;
     p_ptr->tim_device_power = 0;
@@ -795,14 +794,6 @@ bool disenchant_player(void)
                 return result;
             }
             break;
-        case 27:
-            if (p_ptr->tim_quick_walk)
-            {
-                (void)set_tim_quick_walk(0, TRUE);
-                result = TRUE;
-                return result;
-            }
-            break;
         case 28:
             if ((p_ptr->tim_inven_prot) || (p_ptr->tim_inven_prot2))
             {
@@ -939,7 +930,6 @@ void dispel_player(void)
     set_tim_sustain_chr(0, TRUE);
     set_tim_hold_life(0, TRUE);
     set_tim_transcendence(0, TRUE);
-    set_tim_quick_walk(0, TRUE);
     set_tim_inven_prot(0, TRUE);
     set_tim_inven_prot2(0, TRUE);
     set_tim_device_power(0, TRUE);
@@ -7886,47 +7876,6 @@ bool set_tim_slay_sentient(int v, bool do_dec)
     p_ptr->update |= (PU_BONUS);
     handle_stuff();
     return (TRUE);
-}
-
-bool set_tim_quick_walk(int v, bool do_dec)
-{
-    bool notice = FALSE;
-
-    /* Hack -- Force good values */
-    v = (v > 10000) ? 10000 : (v < 0) ? 0 : v;
-
-    if (p_ptr->is_dead) return FALSE;
-
-    /* Open */
-    if (v)
-    {
-        if (p_ptr->tim_quick_walk)
-        {
-            if (p_ptr->tim_quick_walk > v && !do_dec) return FALSE;
-        }
-        else
-        {
-            msg_print("You move with great haste.");
-            notice = TRUE;
-        }
-    }
-    /* Shut */
-    else
-    {
-        if (p_ptr->tim_quick_walk)
-        {
-            msg_print("You are no longer walking quickly.");
-            notice = TRUE;
-        }
-    }
-
-    p_ptr->tim_quick_walk = v;
-    if (!notice) return FALSE;
-    if (disturb_state) disturb(0, 0);
-    p_ptr->redraw |= PR_STATUS;
-    p_ptr->update |= PU_BONUS;
-    handle_stuff();
-    return TRUE;
 }
 
 bool set_tim_inven_prot(int v, bool do_dec)

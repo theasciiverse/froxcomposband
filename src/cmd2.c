@@ -2318,37 +2318,59 @@ void do_cmd_spike(void)
 /*
  * Support code for the "Walk" and "Jump" commands
  */
+/*
+ * Walking-energy cost of one movement step, starting from a 100-energy base
+ * (scaled for wild-mode tiles) and applying the same modifiers that used to
+ * live only in do_cmd_walk_aux().  on_world_map selects the world-map
+ * estimate: it always uses wilderness-tile scaling and excludes the
+ * ACTION_QUICK_WALK and ACTION_STALK modifiers because entering the world map
+ * cancels those actions.  Local movement passes FALSE; wild-mode scaling
+ * still comes from p_ptr->wild_mode, and the action modifiers still apply.
+ */
+int walking_energy_use(bool on_world_map)
+{
+    int energy = 100;
+
+    /* Hack -- In small scale wilderness it takes MUCH more time to move */
+    if (p_ptr->wild_mode || on_world_map) energy *= ((MAX_HGT + MAX_WID) / 2);
+
+    if (!p_ptr->riding)
+    {
+        if (mut_present(MUT_LIMP)) energy += (energy / 9);
+
+        if (!on_world_map)
+        {
+            if (p_ptr->action == ACTION_QUICK_WALK)
+                energy = (p_ptr->pclass == CLASS_NINJA_LAWYER) ?
+                    energy * (60-(p_ptr->lev/2)) / 100 : energy * (45-(p_ptr->lev/2)) / 100;
+            if (p_ptr->action == ACTION_STALK)
+                energy = energy * (150 - p_ptr->lev) / 100;
+        }
+        if (weaponmaster_get_toggle() == TOGGLE_SHADOW_STANCE)
+            energy = energy * (45-(p_ptr->lev/2)) / 100;
+
+        if (p_ptr->quick_walk)
+            energy = energy * 60 / 100;
+        if (p_ptr->mystic_fast_walk)
+            energy = energy * 60 / 100;
+
+        if (personality_is_(PERS_CRAVEN)) energy = energy * 21 / 25;
+
+        if (prace_is_(RACE_MON_GOLEM))
+            energy *= 2;
+    }
+
+    return energy;
+}
+
 static void do_cmd_walk_aux(int dir, bool pickup)
 {
     /* Take a turn */
-    energy_use = 100;
+    energy_use = walking_energy_use(FALSE);
 
     if ((dir != 5) && (p_ptr->special_defense & KATA_MUSOU))
     {
         set_action(ACTION_NONE);
-    }
-
-    /* Hack -- In small scale wilderness it takes MUCH more time to move */
-    if (p_ptr->wild_mode) energy_use *= ((MAX_HGT + MAX_WID) / 2);
-    if (!p_ptr->riding)
-    {
-        if (mut_present(MUT_LIMP)) energy_use += (energy_use / 9);
-
-        if (p_ptr->action == ACTION_QUICK_WALK) energy_use = (p_ptr->pclass == CLASS_NINJA_LAWYER) ? 
-             energy_use * (60-(p_ptr->lev/2)) / 100 : energy_use * (45-(p_ptr->lev/2)) / 100;
-        if (p_ptr->action == ACTION_STALK) energy_use = energy_use * (150 - p_ptr->lev) / 100;
-        if (weaponmaster_get_toggle() == TOGGLE_SHADOW_STANCE)
-            energy_use = energy_use * (45-(p_ptr->lev/2)) / 100;
-
-        if (p_ptr->quick_walk)
-            energy_use = energy_use * 60 / 100;
-        if (p_ptr->mystic_fast_walk)
-            energy_use = energy_use * 60 / 100;
-
-        if (personality_is_(PERS_CRAVEN)) energy_use = energy_use * 21 / 25;
-
-        if (prace_is_(RACE_MON_GOLEM))
-            energy_use *= 2;
     }
 
     move_player(dir, pickup, FALSE);
@@ -2357,6 +2379,8 @@ static void do_cmd_walk_aux(int dir, bool pickup)
 void do_cmd_walk(bool pickup)
 {
     int dir;
+    int old_py = py;
+    int old_px = px;
 
     bool more = FALSE;
 
@@ -2398,8 +2422,11 @@ void do_cmd_walk(bool pickup)
 		more = TRUE;
 	}
 
-    /* Hack again -- Is there a special encounter ??? */
-    if (p_ptr->wild_mode && !cave_have_flag_bold(py, px, FF_TOWN))
+    /* Hack again -- Is there a special encounter ???  Only after an actual
+     * world-map move: blocked steps, riding refusals and cancelled prompts
+     * leave the player in place and must not roll the ambush chance. */
+    if (p_ptr->wild_mode && (py != old_py || px != old_px)
+        && !cave_have_flag_bold(py, px, FF_TOWN))
     {
         int lvl = wilderness_level(px, py);
         int tmp = MAX(1, 120 + p_ptr->lev*10 - lvl + 5);
@@ -3084,6 +3111,8 @@ void do_cmd_fire_aux2(obj_ptr bow, obj_ptr arrows, int sx, int sy, int tx, int t
     u16b path_g[512];
     int  flgs = PROJECT_PATH | PROJECT_THRU;
     int  msec = delay_time();
+    /* Player ammo flight animates at a third of the normal delay */
+    int  flight_msec = msec / 3;
     bool stick_to = FALSE;
 
     /* Sniper - Cannot shoot a single arrow twice */
@@ -3308,7 +3337,7 @@ void do_cmd_fire_aux2(obj_ptr bow, obj_ptr arrows, int sx, int sy, int tx, int t
                 print_rel(c, a, ny, nx);
                 move_cursor_relative(ny, nx);
                 Term_fresh();
-                Term_xtra(TERM_XTRA_DELAY, msec);
+                Term_xtra(TERM_XTRA_DELAY, flight_msec);
                 lite_spot(ny, nx);
                 Term_fresh();
             }
@@ -3316,7 +3345,7 @@ void do_cmd_fire_aux2(obj_ptr bow, obj_ptr arrows, int sx, int sy, int tx, int t
             else
             {
                 /* Pause anyway, for consistancy */
-                Term_xtra(TERM_XTRA_DELAY, msec);
+                Term_xtra(TERM_XTRA_DELAY, flight_msec);
             }
 
             /* Sniper */
@@ -3554,6 +3583,8 @@ void do_cmd_fire_aux2(obj_ptr bow, obj_ptr arrows, int sx, int sy, int tx, int t
                     if (arrow.name2 == EGO_AMMO_EXPLODING)
                     {
                         u16b flg = (PROJECT_STOP | PROJECT_JUMP | PROJECT_KILL | PROJECT_GRID);
+                        cmsg_format(TERM_L_RED, "The %s explodes!",
+                            ammo_word(arrow.tval));
                         sound(SOUND_EXPLODE); /* No explode sound - use breath fire instead */
                         project(0, 3, ny, nx, tdam, GF_MISSILE, flg);
                         break;
@@ -3847,14 +3878,28 @@ void do_cmd_fire_aux2(obj_ptr bow, obj_ptr arrows, int sx, int sy, int tx, int t
             int drop_x = cave_have_flag_bold(y, x, FF_PROJECT) ? x : prev_x;
             bool exploded = FALSE;
 
-            if ((arrow.name2 == EGO_AMMO_EXPLODING) && (!hit_connected) && (randint1(100) <= break_chance))
+            /* A missed exploding shot detonates on the miss square for
+             * certain over lava, and never over deep water where there is no
+             * ground to hit; otherwise it uses the miss breakage chance. */
+            {
+                cave_type *ground = &cave[drop_y][drop_x];
+                bool on_deep_water = have_flag(f_info[ground->feat].flags, FF_WATER)
+                    && have_flag(f_info[ground->feat].flags, FF_DEEP);
+                bool on_lava = have_flag(f_info[ground->feat].flags, FF_LAVA);
+
+            if ((arrow.name2 == EGO_AMMO_EXPLODING) && (!hit_connected)
+                && !on_deep_water
+                && (randint1(100) <= (on_lava ? 100 : break_chance)))
             {
                 /* A missed exploding shot shatters and detonates on the miss square */
                 u16b flg = (PROJECT_STOP | PROJECT_JUMP | PROJECT_KILL | PROJECT_GRID);
                 int dmg = damroll(arrow.dd, arrow.ds) + arrow.to_d + bow->to_d + p_ptr->shooter_info.to_d;
+                cmsg_format(TERM_L_RED, "The %s hits the ground and detonates!",
+                    ammo_word(arrow.tval));
                 sound(SOUND_EXPLODE);
                 project(0, 3, drop_y, drop_x, dmg, GF_MISSILE, flg);
                 exploded = TRUE;
+            }
             }
 
             /* The miss-break roll above already decided a missed exploding
@@ -4023,10 +4068,12 @@ static bool travel_flow_aux(int y, int x, int n, bool wall)
     if (!in_bounds(y, x)) return wall;
     if (!(c_ptr->info & CAVE_AWARE)) return wall;
 
-    /* Don't travel thru traps ... code will attempt a disarm, but this
-     * can be dangerous for some players. Often, there is an alternate
-     * route around the trap anyway ... */
-    if (is_known_trap(c_ptr)) return wall;
+    /* Don't travel through traps that can't be safely ignored ... code would
+     * attempt a disarm, but this can be dangerous for some players.  Often,
+     * there is an alternate route around the trap anyway.  Known traps the
+     * player can already walk over safely (levitation, anti-teleport, or
+     * relevant immunity) stay passable, matching ordinary movement. */
+    if (is_known_trap(c_ptr) && !trap_can_be_ignored(c_ptr->feat)) return wall;
 
     n += _travel_flow_bonus(f_ptr);
 
@@ -4105,6 +4152,10 @@ void travel_begin(int mode, int x, int y)
     int i;
     int dx, dy, sx, sy;
     feature_type *f_ptr;
+
+    /* Moving on journeys cancels Musou, matching run and walk. */
+    if (p_ptr->special_defense & KATA_MUSOU)
+        set_action(ACTION_NONE);
 
     travel.mode = mode;
     travel.run = 0;

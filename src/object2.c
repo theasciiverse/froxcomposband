@@ -711,7 +711,7 @@ s16b get_obj_num(int level)
         k_ptr = &k_info[k_idx];
         if (k_ptr->tval == TV_FOOD && k_ptr->sval == SV_FOOD_AMBROSIA && dungeon_type != DUNGEON_OLYMPUS) continue;
         if (k_ptr->tval == TV_POTION && k_ptr->sval == SV_POTION_MEAD_OF_POETRY && dungeon_type != DUNGEON_ASGARD) continue;
-	if (easy_id && k_ptr->tval == TV_SCROLL && ((k_ptr->sval == SV_SCROLL_STAR_IDENTIFY) || (k_ptr->sval == SV_SCROLL_UNDERSTANDING))) continue;
+	if (easy_id && k_ptr->tval == TV_SCROLL && ((k_ptr->sval == SV_SCROLL_IDENTIFY) || (k_ptr->sval == SV_SCROLL_STAR_IDENTIFY) || (k_ptr->sval == SV_SCROLL_UNDERSTANDING))) continue;
         if (only_downward() && k_ptr->tval == TV_SCROLL && k_ptr->sval == SV_SCROLL_RESET_RECALL) continue;
         if ((coffee_break == SPEED_INSTA_COFFEE) && (k_ptr->tval == TV_POTION) && ((k_ptr->sval == SV_POTION_HEALING) || (k_ptr->sval == SV_POTION_STAR_HEALING) || (k_ptr->sval == SV_POTION_LIFE))) continue;
         /* Hack -- prevent embedded chests */
@@ -4158,6 +4158,15 @@ static bool _find_adjacent_ammo_stack_drop(object_type *j_ptr, int y, int x, int
     return TRUE;
 }
 
+/* The everyday noun for a piece of ammo, used by the breakage and detonation
+ * messages ("The arrow breaks.", "The bolt hits the ground and detonates!"). */
+cptr ammo_word(int tval)
+{
+    if (tval == TV_BOLT) return "bolt";
+    if (tval == TV_SHOT) return "shot";
+    return "arrow";
+}
+
 s16b drop_near(object_type *j_ptr, int chance, int y, int x)
 {
     int i, k, d, s;
@@ -4207,9 +4216,14 @@ s16b drop_near(object_type *j_ptr, int chance, int y, int x)
     /* Handle normal "breakage" */
     if (!object_is_artifact(j_ptr) && (randint0(100) < chance))
     {
-        /* Message */
-        cmsg_format(TERM_L_RED, "The %s disappear%s.",
-               o_name, plural ? "" : "s");
+        /* Ammo breaks with its own type-specific message; exploding ego
+         * ammo is announced by its detonation messages instead.  Other
+         * items keep the generic disappearance wording. */
+        if (obj_is_ammo(j_ptr) && j_ptr->name2 != EGO_AMMO_EXPLODING)
+            cmsg_format(TERM_L_RED, "The %s breaks.", ammo_word(j_ptr->tval));
+        else if (!obj_is_ammo(j_ptr))
+            cmsg_format(TERM_L_RED, "The %s disappear%s.",
+                o_name, plural ? "" : "s");
 
 
         /* Debug */

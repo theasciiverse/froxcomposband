@@ -2076,9 +2076,6 @@ static void process_world_aux_timeout(void)
     if (p_ptr->tim_transcendence)
         set_tim_transcendence(p_ptr->tim_transcendence - 1, TRUE);
 
-    if (p_ptr->tim_quick_walk)
-        set_tim_quick_walk(p_ptr->tim_quick_walk - 1, TRUE);
-
     if (p_ptr->tim_inven_prot)
         set_tim_inven_prot(p_ptr->tim_inven_prot - 1, TRUE);
 
@@ -4641,6 +4638,16 @@ static bool monster_tsuri(int r_idx)
  * must come first just in case somebody manages to corrupt
  * the savefiles by clever use of menu commands or something.
  */
+static int last_auto_step_cost = 0;
+
+/* A new player command is starting; clear the previous action's readout. */
+void energy_cost_clear(void)
+{
+    energy_cost_hack = 0;
+    last_auto_step_cost = 0;
+    p_ptr->redraw |= PR_EFFECTS;
+}
+
 static void process_player(void)
 {
     int i;
@@ -4974,6 +4981,7 @@ static void process_player(void)
     while (p_ptr->energy_need <= 0)
     {
         int _start_energy = p_ptr->energy_need;
+        bool auto_move_step = FALSE;
         p_ptr->sutemi = FALSE;
         p_ptr->counter = FALSE;
         monsters_damaged_hack = FALSE;
@@ -5079,6 +5087,7 @@ static void process_player(void)
         else if (running)
         {
             /* Take a step */
+            auto_move_step = TRUE;
             run_step(0);
         }
 
@@ -5086,6 +5095,7 @@ static void process_player(void)
         else if (travel.run)
         {
             /* Take a step */
+            auto_move_step = TRUE;
             travel_step();
         }
 
@@ -5225,6 +5235,8 @@ static void process_player(void)
                 if (show_energy_cost)
                 {
                     energy_cost_hack = p_ptr->energy_need - _start_energy;
+                    last_auto_step_cost = (auto_move_step || running || travel.run)
+                        ? energy_cost_hack : 0;
                     p_ptr->redraw |= PR_EFFECTS;
                 }
             }
@@ -5243,6 +5255,8 @@ static void process_player(void)
                     if (_cost != energy_cost_hack)
                     {
                         energy_cost_hack = _cost;
+                        last_auto_step_cost = (auto_move_step || running || travel.run)
+                            ? _cost : 0;
                         p_ptr->redraw |= PR_EFFECTS;
                     }
                 }
@@ -5345,9 +5359,9 @@ static void process_player(void)
         else
         {
             player_turn--;
-            if ((show_energy_cost) && (p_ptr->playing))
+            if ((show_energy_cost) && (p_ptr->playing) && (auto_move_step))
             {
-                energy_cost_hack = 0;
+                energy_cost_hack = last_auto_step_cost;
                 p_ptr->redraw |= PR_EFFECTS;
             }
         }
@@ -6816,6 +6830,35 @@ quick_restart_loop:
             z_string_free(screen_dump);
             screen_dump = NULL;
         }
+
+        /* Rebuild all game data so no character state carries over */
+        {
+            u32b saved_flag[8];
+            u32b saved_mask[8];
+
+            /* Preserve the player's options across the data rebuild */
+            for (i = 0; i < 8; i++)
+            {
+                saved_flag[i] = option_flag[i];
+                saved_mask[i] = option_mask[i];
+            }
+
+            /* Free the old data and parse it fresh */
+            free_angband_data();
+            init_angband_data();
+
+            /* Reapply the base pref macros/keymaps freed by the rebuild. */
+            character_xtra = FALSE;
+            load_base_pref_files();
+
+            /* Restore the player's options */
+            for (i = 0; i < 8; i++)
+            {
+                option_flag[i] = saved_flag[i];
+                option_mask[i] = saved_mask[i];
+            }
+        }
+
         goto quick_restart_loop;
     }
 

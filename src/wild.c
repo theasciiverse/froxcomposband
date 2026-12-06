@@ -594,14 +594,7 @@ static bool _build_room(room_ptr room, transform_ptr xform, rect_t r, rect_t exc
     }
     if (room->type == ROOM_AMBUSH)
     {
-        msg_print("Press <color:y>Space</color> to continue.");
-        flush();
-        for (;;)
-        {
-            char ch = inkey();
-            if (ch == ' ') break;
-        }
-        msg_line_clear();
+        msg_prompt("Press <color:y>Space</color> to continue.", " ", PROMPT_FORCE_CHOICE);
     }
     return TRUE;
 }
@@ -1918,6 +1911,22 @@ errr init_wilderness(void)
     generate_encounter = FALSE;
 
     return 0;
+}
+
+/*
+ * Free the wilderness and scratch cave arrays allocated by init_wilderness()
+ */
+void free_wilderness(void)
+{
+    int i;
+
+    if (wilderness)
+    {
+        C_KILL(wilderness[0], max_wild_x * max_wild_y, wilderness_type);
+        C_KILL(wilderness, max_wild_y, wilderness_type_ptr);
+    }
+    for (i = 0; i < MAX_HGT; i++)
+        if (_cave[i]) C_KILL(_cave[i], MAX_WID, s16b);
 }
 
 

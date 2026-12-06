@@ -603,7 +603,7 @@ errr process_pref_file_command(char *buf)
                 int os = option_info[i].o_set;
                 int ob = option_info[i].o_bit;
 
-                if ((p_ptr->playing || character_xtra) &&
+                if ((character_generated || character_xtra) &&
                     (OPT_PAGE_BIRTH == option_info[i].o_page) && !p_ptr->wizard)
                 {
                     msg_format("Birth options can not changed! '%s'", buf);
@@ -3544,7 +3544,7 @@ s32b score_mult(void)
     s32b mult = 10000;
     if (p_ptr->personality == PERS_MUNCHKIN) return 1;
     if (!smart_learn) mult -= 1500;
-    if (easy_id) mult -= 1000;
+    if (easy_id) mult -= 1500;
     if (power_tele) mult -= 500;
     if ((p_ptr->pclass == CLASS_BERSERKER) && ((p_ptr->prace == RACE_SPECTRE) || (p_ptr->start_race == RACE_SPECTRE) || (p_ptr->old_race1 & (1L << RACE_SPECTRE))))
         mult -= 2000;
