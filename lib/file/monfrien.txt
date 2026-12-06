@@ -51,8 +51,6 @@ says, 'Haw iz my 100,000,000 gold kasino?'
 says, 'I speek cleerly, My speech is anbiguity.'
 
 N:1060:Mori troll
-says, 'We hope the Japanese people acknowledge that Japan is a divine nation centering on the emperor.'
-says, 'Lowbrow sex industries are always created first in Osaka. Excuse my language, but it is a spittoon.'
 says, 'When there was a Y2K problem, the Japanese bought water and noodles. Americans bought pistols and guns.'
 says, 'If a blackout happens in America, gangsters and murderers will always come out. It is that kind of society.'
 says, 'I don't have the intention to do a job like this for long.'
@@ -323,7 +321,6 @@ cackles diabolically.
 
 N:733:Santa Claus
 says, 'They called me fictional! Fictional! But I will show them all! HOHOHOHOHOHO!'
-says, 'Have you been naughty... or really naughty?'
 says, 'SCIENCE! It works, bitches!'
 says, 'They think I have it easy because I get three hundred and sixty-four days off every year! That one day, do you know what it's like? Is it any wonder if I'm burned out?'
 says, 'When you meet as many people as I meet, you realize things about mankind as a species; and what I've realized is that mankind as a species needs to go.'
@@ -599,7 +596,6 @@ says, 'We can rule the world together!'
 says, 'Do you know what happens if you try to ride a sheep? ...not that I've ever tried it.'
 says, 'Just between you and me, there's really good loot on the next level.'
 challenges you not to think of many-headed warthogs.
-says, 'Have you seen lycra leggings anywhere in this game? ...I'm asking for a friend.'
 asks, 'Just between you and me, are you carrying anything good?'
 asks, 'What's your favourite troll band?'
 advices you never to be surrounded by more than three walls.

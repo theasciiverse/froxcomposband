@@ -487,7 +487,6 @@ begs for mercy.
 sobs.
 screams, 'Help! The maniac's murdering me!'
 screams, 'You can't do this to me! I'm friends with the man called Sjijn!'
-says, 'Just what is it you want? Money? Babes? I can arrange it...'
 says, 'Wait! Let's make a deal!'
 says, 'Just can't stop this surmounting terror!'
 says, 'If there is a God, then why has he let me die?'
