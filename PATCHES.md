@@ -3,16 +3,17 @@
 This is the Asciiverse packaging of FroxComposband 7.3.2 by Gliktch
 (github.com/Gliktch/froxcomposband), the maintained fork of
 FrogComposband, itself grown from PosChengband, Hengband and Zangband.
-`main` is upstream's `v7.3.2` tag, with upstream's history; the
-`upstream` remote points there.
+`main` is upstream's `main` at commit `d6de564d` (2026-10-24, still
+7.3.2, past the `v7.3.2` tag), merged on 2026-12-06, with upstream's
+history; the `upstream` remote points there.
 
 We ship the terminal (curses) version only.
 
 ## The game
 
-Unchanged. No file under `src/` or `lib/` differs from `v7.3.2`. The
-version line says "(Development)" because the tag sets
-`VERSION_IS_DEVELOPMENT`, as in upstream's own release builds.
+Unchanged. No file under `src/` or `lib/` differs from upstream. The
+version line says "(Development)" because upstream sets
+`VERSION_IS_DEVELOPMENT`, as in its own release builds.
 
 ## Build settings
 
