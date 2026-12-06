@@ -248,7 +248,7 @@ says, 'It is a great pleasure to fight with such a worthy friend as you.'
 #N:616:Kavlax the Many-Headed
 #N:628:Malekith the Accursed
 
-#N:642:Jasra, Brand's Mistress
+#N:642:Jasra, Queen of Kashfa
 
 N:651:Strygalldwir
 says, 'Tonight I will suck the marrow from their bones!'

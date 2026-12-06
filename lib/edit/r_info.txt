@@ -4904,9 +4904,8 @@ P:Body:Monk
 P:Speed:+5
 S:1_IN_8
 S:SCARE | S_DEMON | CAUSE_2 | CONFUSE | BO_FIRE | BO_COLD
-D:It is minor female demon, vaguely human-like, but with crab-like
-D:pincers instead of hands. She wears a rather indecent skimpy
-D:leather bikini, moves quickly and casts deadly spells!
+D:It is a minor female demon, vaguely human-like, but with crab-like
+D:pincers instead of hands. She moves quickly and casts deadly spells!
 
 N:320:Giant bronze dragon fly
 G:F:U
@@ -10052,17 +10051,7 @@ P:Copy:Demigod:Beastmaster
 S:1_IN_4 |
 S:BO_ICE(6d8+59) | BO_WATER(10d10+59) | BA_COLD(1d116+20) | BA_WATER(1d78+50)
 D:The Queen of the Sea where the Pattern is reflected is a cunning
-D:diplomat and a dangerous foe. "A woman sat upon the throne...
-D:and her hair was green, though streaked with silver, and her eyes
-D:were round of moons of jade and her brows rose like the wings of
-D:olive gulls. Her mouth was small, her chin was small; her cheeks
-D:were high and wide and rounded. A circlet of white gold crossed
-D:her brow and there was a crystal necklace about her neck. At its
-D:tip there flashed a sapphire between her sweet bare breasts, whose
-D:nipples were also bare green. She wore scaled trunks of blue and
-D:a silver belt, and she held a scepter of pink coral in her hand
-D:and had a ring upon every finger, and each ring had a stone of
-D:a different blue within it. She did not smile..."
+D:diplomat and a dangerous foe.
 
 N:616:Kavlax the Many-Headed
 G:d:v
@@ -10534,7 +10523,7 @@ P:Copy:Human:Mauler
 P:Body:Minotaur
 D:It is a cross between a human and a bull.
 
-N:642:Jasra, Brand's Mistress
+N:642:Jasra, Queen of Kashfa
 G:n:v
 I:120:24d100:30:100:5:120
 W:40:3:999:9000:0:0
@@ -10553,8 +10542,8 @@ S:S_HYDRA
 P:Copy:Kobold:Chaos-Warrior
 P:Body:Naga
 P:Blows:200
-D:Brand's one-time mistress. Her face could sink a thousand
-D:ships, but Brand is not too selective.
+D:A sorceress who ruled Kashfa and was once Brand's ally. Her gaze
+D:is as dangerous as her spells.
 
 N:643:Death drake
 G:D:u
@@ -10727,8 +10716,8 @@ S:CAUSE_3 | PARALYZE | SCARE | BLIND | BO_ACID | S_DEMON |
 S:AMNESIA | BO_NETHER | MIND_BLAST | DARKNESS
 D:A demon from the Courts of Chaos. According to Corwin,
 D:'it was well over six feet in height, with great branches of antlers
-D:growing out of its forehead. Nude, its flesh was a uniform ash-gray
-D:in color. It appeared to be sexless, and it had gray, leathery wings
+D:growing out of its forehead. Its flesh was a uniform ash-gray
+D:in color, and it had gray, leathery wings
 D:extending far out behind it'.
 
 N:652:Fallen angel
@@ -11856,11 +11845,10 @@ P:Copy:Half-Giant:Mauler
 P:Body:Demonic Horror
 S:FREQ_15 | BR_NUKE | BR_NEXUS | BR_CHAOS
 S:S_DEMON | DARKNESS | S_UNDEAD | ANIM_DEAD | TELE_TO
-D:"There, about the pulsating body of the Ancient One, hugely
-D:winged reptilian creatures without faces cluttered and clutched
-D:at a multitude of blackly writhing, pendulous breasts! (Its eyes)
-D:moved quickly, independently -- sliding with vile viscosity over
-D:the whole rotten surface of Yibb-Tstll's pulpy, glistening head!"
+D:A black giant with a rotting, glistening body, whose two eyes slide
+D:independently over the surface of its head. Its great cloak swarms
+D:with night-gaunts. It turns slowly in a clearing in the jungle of
+D:Kled, watching all of space and all of time.
 
 N:707:Ghatanothoa
 G:H:D
@@ -12707,7 +12695,7 @@ S:BR_CONFUSION | S_DEMON | S_UNDEAD | TELE_SELF | HEAL |
 S:TELE_OTHER
 D:This demonic keeper of forbidden secrets looks like a hairless
 D:minotaur with extra arms, decorated with tattoos and nose rings.
-D:It is the embodiment of Slaanesh's perverted magic.
+D:It is the embodiment of Slaanesh's dark magic.
 
 N:747:Shudde M'ell
 G:w:s

@@ -397,7 +397,7 @@ These approaches only work if the monster you would like to know more about is c
 Knowledge - Monsters
 Group                  Name                                         Sym  Kills  
 ==============================================================================  
-<color:B>Uniques</color>              | Jasra, Brand's Mistress                        <color:v>n</color>  alive  
+<color:B>Uniques</color>              | Jasra, Queen of Kashfa                         <color:v>n</color>  alive  
 Ridable monsters     | Scylla                                         <color:y>M</color>  alive  
 Wanted monsters      | <color:B>Castamir the Usurper</color>                           <color:v>p</color>  <color:D> dead</color>  
 Egyptian             | The Minotaur of the Labyrinth                  <color:U>H</color>  <color:D> dead</color>  

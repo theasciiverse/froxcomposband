@@ -205,7 +205,7 @@ N:628:Malekith the Accursed
 says, 'C'mon! I'm sure we can work this out...'
 pleads for his miserable life.
 
-N:642:Jasra, Brand's Mistress
+N:642:Jasra, Queen of Kashfa
 hisses, 'We don't die, we multiply!'
 
 #N:651:Strygalldwir
