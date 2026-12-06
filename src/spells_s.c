@@ -568,7 +568,7 @@ void sterility_spell(int cmd, variant *res)
         var_set_string(res, "Sterility");
         break;
     case SPELL_DESC:
-        var_set_string(res, "Stops breeding monsters from ... umm ... doing the nasty.");
+        var_set_string(res, "Stops breeding monsters from multiplying.");
         break;
     case SPELL_GAIN_MUT:
         msg_print("You can give everything around you a headache.");
@@ -577,11 +577,11 @@ void sterility_spell(int cmd, variant *res)
         msg_print("You hear a massed sigh of relief.");
         break;
     case SPELL_MUT_DESC:
-        var_set_string(res, "You can cause mass impotence.");
+        var_set_string(res, "You can stop the monsters around you from breeding.");
         break;
     case SPELL_CAST:
         msg_print("You suddenly have a headache!");
-        take_hit(DAMAGE_LOSELIFE, randint1(17) + 17, "the strain of forcing abstinence");
+        take_hit(DAMAGE_LOSELIFE, randint1(17) + 17, "the strain of stopping the breeders");
 
         /* Fake a population explosion. */
         num_repro += MAX_REPRO;

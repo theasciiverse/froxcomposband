@@ -720,7 +720,7 @@ If you can't mimic a monster, don't copy him.
 Every chance is an opportunity.
 The true name of the Storm of Unmagic is Gordon. But this will not help you.
 There's a variant where everything is easy, except for the orcs and rats.
-The Impotence mutation gives your Rod of Speed a higher fail rate.
+The Dull Channeling mutation gives your Rod of Speed a higher fail rate.
 They told me the Tarrasque was washed up. They lied.
 Mankind is doomed, doomed by its flaws! But will anyone take over?
 Never underestimate a Staff of Confuse Monsters.

@@ -616,11 +616,11 @@ static void _major_curse(int cmd, variant *res)
 static void _curse_of_impotence(int cmd, variant *res)
 {
     switch (cmd){
-    case SPELL_NAME: var_set_string(res, "Curse of Impotence"); break;
-    case SPELL_DESC: var_set_string(res, "Curses all creatures with impotence."); break;
+    case SPELL_NAME: var_set_string(res, "Curse of the Barren Tomb"); break;
+    case SPELL_DESC: var_set_string(res, "Curses all creatures so that they cannot multiply."); break;
     case SPELL_CAST: 
         num_repro += MAX_REPRO; 
-        msg_print("You feel a tangible increase in abstinence...");
+        msg_print("A deathly stillness settles over the level...");
         var_set_bool(res, TRUE);
         break;
     default:default_spell(cmd, res); break;

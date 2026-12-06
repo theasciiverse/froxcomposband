@@ -1791,16 +1791,16 @@ void impotence_mut(int cmd, variant *res)
     switch (cmd)
     {
     case SPELL_NAME:
-        var_set_string(res, "Impotence");
+        var_set_string(res, "Dull Channeling");
         break;
     case SPELL_GAIN_MUT:
-        msg_print("Your magic device suddenly feels limp.");
+        msg_print("Your staffs and rods suddenly feel dull in your hands.");
         break;
     case SPELL_LOSE_MUT:
-        msg_print("Your magic device no longer feels limp.");
+        msg_print("Your staffs and rods no longer feel dull.");
         break;
     case SPELL_MUT_DESC:
-        var_set_string(res, "You are impotent.");
+        var_set_string(res, "You use staffs and rods poorly.");
         break;
     default:
         default_spell(cmd, res);
