@@ -872,7 +872,7 @@ static void _gain_level(int new_level)
     else
     {
         object_type *o_ptr = equip_obj(equip_find_first(object_is_body_armour));
-        msg_print("You have evolved into a Sexy Swimsuit.");
+        msg_print("You have evolved into a Strange Garment.");
         p_ptr->current_r_idx = MON_SEXY_SWIMSUIT;
         o_ptr->k_idx = lookup_kind(TV_SOFT_ARMOR, SV_ABUNAI_MIZUGI);
         o_ptr->sval = SV_ABUNAI_MIZUGI;
@@ -1056,7 +1056,7 @@ race_t *mon_armor_get_race(void)
         init = TRUE;
     }
 
-    me.subname = (p_ptr->current_r_idx == MON_SEXY_SWIMSUIT) ? "Sexy Swimsuit" : NULL;
+    me.subname = (p_ptr->current_r_idx == MON_SEXY_SWIMSUIT) ? "Strange Garment" : NULL;
     me.stats[A_STR] = -1;
     me.stats[A_INT] = -1;
     me.stats[A_WIS] = -1;

@@ -62,7 +62,7 @@ Learn to know the monsters, develop strategies appropriate to their strengths an
 
 Demigods, Archons, Balrogs, Klackons and Draconians are all highly powerful races, but they also have a very steep leveling-up penalty, which can be a significant drawback if you want to go places fast. The "plain" human is actually surprisingly powerful especially in the early going, thanks to its low level-up penalty and early access to a demigod talent.
 
-At the opposite end, yeek tourists and snotling tourists are extremely weak combinations, used by players looking for a challenge. Not that it makes much of a difference on a Nightmare-mode Sexy thrall...
+At the opposite end, yeek tourists and snotling tourists are extremely weak combinations, used by players looking for a challenge.
 
 
 <color:G>Q:</color> How do I put arrows (or other projectiles) in my quiver?
@@ -468,13 +468,6 @@ Poison needles cannot be used in a reforge, and cannot be enchanted through any 
 <color:R>A:</color> Rune Swords start out extremely weak, but they gain power as you kill monsters (especially uniques) with them. If you find a Rune Sword early and use it into the deep endgame, it will eventually be very strong offensively.
 
 Growing a Rune Sword takes a long time, and it will also pick up a number of negative attributes along the way - increasing AC penalties, aggravation, and eventually (in the very late game) the Ancient Foul Curse. The positive attributes of a Rune Sword, moreover, are purely offensive; it will never provide resistances, stat bonuses or additional abilities like many other strong weapons; and since Rune Swords are permanently cursed, the only way to unwield them is to essentially destroy them with Mundanity. For these reasons, most players are quite wary of using Rune Swords, but the game has been won with them many times.
-
-
-<color:G>Q:</color> Are Sexy Swimsuits just a useless joke item, or can they be actually good?
-
-<color:R>A:</color> Sexy Swimsuits generate with special bonuses for characters with the Sexy personality, as well as Aphrodite demigods. In addition, wearing a Sexy Swimsuit makes Politicians' charming spells work better.
-
-Other characters do not receive any special benefits from swimsuits, but may still want to hold onto them as reforge targets should they find any. Reforging a high-value artifact onto a Sexy Swimsuit can produce exceptionally good results because the aggravation on the swimsuit keeps its nominal value down.
 
 
 <color:G>Q:</color> How do I create a character dump?

@@ -550,7 +550,7 @@ The source can be used to compile English version too.
 - Player's Personality:
    At the character making, you can choose Personality, which include 
    Ordinary, Mighty, Shrewd, Pious, Nimble, Fearless, Combat, Lazy, 
-   Sexy, Lucky, Patient, and Munchkin.
+   Lucky, Patient, and Munchkin.
 - New magic realms: Craft magic, Daemon magic
    Other magic realms also exist for new classes' exclusive use.
    Existing realms are modified.

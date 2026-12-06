@@ -28,7 +28,7 @@ Or you can go all in on magic and play a <color:keyword>mage</color>. Magic take
 
 So you jumped straight to <color:keyword>Normal Mode</color> and need a personality as well?
 
-You can pick most of them, but there are a few you should probably <color:keyword>avoid</color>. Lazy and Fragile are pure challenge personalities, so picking one of those makes the already steep development curve even steeper. Sexy sounds appealing but tends to give newbies pain. Chaotic and Split are pretty wild rides; you may want to start with something a bit calmer. Munchkin is a deliberately balance-breaking god personality, so don't pick that. Finally, avoid Mundane unless your class is a pure fighter like Warrior or Weaponsmith. Any of the remaining personalities you should do okay with.
+You can pick most of them, but there are a few you should probably <color:keyword>avoid</color>. Lazy and Fragile are pure challenge personalities, so picking one of those makes the already steep development curve even steeper. Chaotic and Split are pretty wild rides; you may want to start with something a bit calmer. Munchkin is a deliberately balance-breaking god personality, so don't pick that. Finally, avoid Mundane unless your class is a pure fighter like Warrior or Weaponsmith. Any of the remaining personalities you should do okay with.
 
 Many new players do select Normal Mode right away; but for most of this guide, the assumption will be that you stuck to <color:keyword>Beginner Mode</color>. Not only does it keep the game simpler, it keeps the explanations simpler too!
 

@@ -1,6 +1,6 @@
 <color:y>FroxComposband <$:version></color>
 <style:screenshot>
-<color:s>The Sexy Swimsuit of the Valkyrie [0,+13]</color>                                       
+<color:s>The Strange Garment of the Valkyrie [0,+13]</color>                                       
   <color:G>+3</color> to STR, DEX, CON                                               LEVEL <color:G>    50</color>
   Resist <color:G>Poison</color>, <color:D>Dark</color>, <color:R>Confusion</color>, <color:R>Fear</color>                              EXP <color:G>   15.1M</color>
   <color:B>See Invisible</color>                                                     AU  <color:G>   4.96M</color>

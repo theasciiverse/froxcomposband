@@ -23345,13 +23345,13 @@ D:fashionable plate mails. Something, likely a thick layer of grime, has
 D:permanently attached an old pair of boots and two plain leather gloves
 D:to the original rag, allowing it to walk about and punch its enemies...
 
-N:1283:Sexy Swimsuit
+N:1283:Strange Garment
 G:(:v
 I:110:1d1:0:0:0:2
 W:50:0:0:0:0:0
 F:DEPRECATED
 P:Body:Armor
-D:It was an itsy bitsy teenie weenie violet move-about entkini...
+D:A violet garment that walks about on its own.
 
 N:1284:Hisser
 G:G:B

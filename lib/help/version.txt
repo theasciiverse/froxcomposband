@@ -1295,7 +1295,7 @@
 * Adapted some changes to artifacts that Gwarl made for ComPosband 7.0.4
 
 * Added a new quest in Zul that enables teleporting between Zul and other towns if successfully completed
-[A fair warning about this quest. It's not *that* hard if you have great stealth, but if you have poor stealth - or worse, aggravation - things can get... entertaining. This is true of most quests of course, but particularly true here. Doing it with both aggravation and low speed is not recommended, and Sexy characters should treat it as an endgame quest and approach it with extreme caution.]
+[A fair warning about this quest. It's not *that* hard if you have great stealth, but if you have poor stealth - or worse, aggravation - things can get... entertaining. This is true of most quests of course, but particularly true here. Doing it with both aggravation and low speed is not recommended.]
 
 * Rings and Death Swords are no longer limited to 1x free action or see invisible
 

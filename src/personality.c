@@ -895,9 +895,11 @@ static personality_ptr _get_sexy_personality(void)
 
     if (!init)
     {
-        me.name = "Sexy";
-        me.desc = "Sexy adventurers have excellent stats and skills, but their haughty "
-                    "attitude aggravates all monsters.";
+        /* Not offered (Asciiverse): deprecated, so birth, split
+           personalities and the help pages all skip it */
+        me.name = "Unused";
+        me.desc = "Not available.";
+        me.flags = DEPRECATED;
 
         me.stats[A_STR] = 1;
         me.stats[A_INT] = 1;
@@ -1270,8 +1272,8 @@ static personality_ptr _get_split_personality(void)
                     "the remaining personalities are either partially suppressed "
                     "or fully suppressed. A partially suppressed personality gives "
                     "reduced stat and skill bonuses, and some other effects "
-                    "(like the walking speed bonus of Craven or the aggravation from "
-                    "Sexy) will be absent entirely, but other parts of the personality "
+                    "(like the walking speed bonus of Craven) will be absent "
+                    "entirely, but other parts of the personality "
                     "apply normally. A fully dormant personality has no effect on you "
                     "at the moment, but may resurface later! Level gains, and the "
                     "trauma of taking heavy damage, can cause previously suppressed "
