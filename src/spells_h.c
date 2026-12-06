@@ -536,7 +536,7 @@ void kiss_of_succubus_spell(int cmd, variant *res)
     switch (cmd)
     {
     case SPELL_NAME:
-        var_set_string(res, "Kiss of Succubus");
+        var_set_string(res, "Demon's Nexus");
         break;
     case SPELL_DESC:
         var_set_string(res, "Fires a ball of nexus.");

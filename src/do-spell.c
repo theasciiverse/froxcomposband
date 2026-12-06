@@ -6311,7 +6311,7 @@ static cptr do_daemon_spell(int spell, int mode)
         break;
 
     case 22:
-        if (name) return "Kiss of Succubus";
+        if (name) return "Demon's Nexus";
         if (desc) return "Fires a ball of nexus.";
 
         {
