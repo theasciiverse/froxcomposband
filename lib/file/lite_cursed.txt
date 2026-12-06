@@ -5,7 +5,6 @@ N:*:Default
 'Bud Light'
 'Corvus'
 'Deluminator'
-'Indecent Light of Yeduson'
 'Jewel of Fudgement'
 'Plastic Palantir'
 'Prism of Suffering'

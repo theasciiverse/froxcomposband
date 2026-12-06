@@ -25,7 +25,6 @@ of Bullroarer
 N:2102:Whip
 'Wizardcatcher'
 'Earbreaker'
-'Unsexy Whip'
 'Outsider'
 'Lasher'
 of Narse

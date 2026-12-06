@@ -156,7 +156,6 @@ of *Slay Bear*
 of *Slay Cat*
 
 N:11:BIAS_CHR
-'Lolita'
 'Laughcaller'
 'S&M'
 'friendly'

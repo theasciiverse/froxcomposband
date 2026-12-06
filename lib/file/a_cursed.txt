@@ -1,5 +1,4 @@
 N:*:Default
-'Chastity Belt'
 'Leech'
 'Camlost'
 'Wooden Box'
@@ -8,7 +7,6 @@ N:*:Default
 'Moonmaster'
 'Avatar of Woe'
 of Jackoff Shadows
-of Hentai
 of 'Winblows X-p'
 of Misery
 of Horror
@@ -48,7 +46,6 @@ of Hatred
 of Sadness
 of Weakness
 of Humiliation
-of Teleporno
 of Gorlim
 of Insecurity
 of Mooning

@@ -160,7 +160,6 @@ of Gondor
 N:11:BIAS_CHR
 'Snow White'
 'Maiden's Hope'
-'Kiss of Succubus'
 'Evening Star'
 of Dysnomia
 of Tupuna
