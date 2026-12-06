@@ -7364,19 +7364,8 @@ cptr do_effect(effect_t *effect, int mode, int boost)
             p_ptr->psex = (SEX_MALE + SEX_FEMALE) - p_ptr->psex;
             if (p_ptr->psex == SEX_FEMALE)
             {
-                mut_lose(MUT_IMPOTENCE);
-                take_hit(DAMAGE_NOESCAPE, 10, "sex reassignment");
+                take_hit(DAMAGE_NOESCAPE, 10, "a change of body");
                 msg_print("Congratulations! You are now a female!");
-                switch (randint0(7))
-                {
-                    case 0: msg_print("(Well, that was quick, and didn't hurt. Much.)"); break;
-                    case 1: msg_print("(Time to start kicking ass.)"); break;
-                    case 2: msg_print("(Already you hate those chauvinist male pigs.)"); break;
-                    case 3: msg_print("(Your remaining inner dirty male is already getting ideas...)"); break;
-                    case 4: msg_print("(At last you can think clearly, without all those weird hormones flowing through your body.)"); break;
-                    case 5: msg_print("(The unfair sex! You've looked forward to this!)"); break;
-                    default: msg_print("(You miss your old body a bit, but you've never been afraid to experiment.)"); break;
-                }
             }
             else
             {
@@ -7388,16 +7377,6 @@ cptr do_effect(effect_t *effect, int mode, int boost)
                     break;
                 }
                 else msg_print("Congratulations! You are now a male!");
-                switch (randint0(7))
-                {
-                    case 0: msg_print("(Well, that was quick. You'll make them suffer now.)"); break;
-                    case 1: msg_print("(You feel testosterone flowing through your body. Time to pillage!)"); break;
-                    case 2: msg_print("(Who are you going to boss around now?)"); break;
-                    case 3: msg_print("RAAAAAAAARRH!"); break;
-                    case 4: msg_print("You feel very strong! (Maybe that's just you, though? Either that, or your stats haven't updated properly.)"); break;
-                    case 5: msg_print("(You hope other males will stop pestering you now.)"); break;
-                    default: msg_print("(They'd better pay you a hundred gold pieces for every eighty you earn now.)"); break;
-                }
             }
             device_noticed = TRUE;
         }

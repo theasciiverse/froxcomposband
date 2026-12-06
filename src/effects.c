@@ -6444,7 +6444,6 @@ void do_poly_self(void)
             {
                 p_ptr->psex = SEX_FEMALE;
                 sprintf(effect_msg, "female ");
-                mut_lose(MUT_IMPOTENCE);
             }
             else
             {
