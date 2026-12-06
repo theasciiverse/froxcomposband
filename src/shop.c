@@ -183,7 +183,7 @@ static _type_t _types[] =
          {  5, "Sir Parsival the Pure",    25000, 107, RACE_HIGH_ELF },
          {  6, "Asenath the Holy",         30000, 109, RACE_HUMAN },
          {  7, "McKinnon",                 10000, 109, RACE_HUMAN },
-         {  8, "Mistress Chastity",        15000, 110, RACE_HIGH_ELF },
+         {  8, "Prudence the Modest",      15000, 110, RACE_HIGH_ELF },
          {  9, "Hashnik the Druid",        25000, 107, RACE_HOBBIT },
          { 10, "Finak",                    30000, 109, RACE_YEEK },
          { 11, "Krikkik",                  10000, 109, RACE_KLACKON },
