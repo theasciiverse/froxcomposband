@@ -1,3 +1,7 @@
+<p align="center"><a href="https://asciiverse.sh"><img src="https://asciiverse.sh/img/logo.png" alt="Asciiverse: where text comes alive" width="396"></a></p>
+
+> Part of [Asciiverse](https://asciiverse.sh), a free collection of over 400 terminal games and programs, old and new, installed and launched by one small client, [av](https://asciiverse.sh/get-av.html). To play this one: `av install froxcomposband`
+
 # FroxComposband
 
 Edit 24/10: Sorry for the delays guys, life's been kicking my ass the past few weeks - but I've got most of both 7.3.3 final AND v8.0 beta finished, just need to be able to get my head in the game for a few more days solid work and they'll both be out :)  Watch this space!
