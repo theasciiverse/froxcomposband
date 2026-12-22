@@ -10,8 +10,8 @@
 # Linux build, made by nfpm (asciiverse/nfpm.yaml).
 #
 # Tags look like v7.3.2-av.1: upstream's version, then our packaging release.
-# Linux builds are fully static (Alpine); macOS builds run natively on a
-# runner of each architecture against the system's ncurses. The help pages
+# Linux builds are fully static (Alpine); macOS builds both architectures on
+# the Intel runner (arm64 cross-built) against the system's ncurses. The help pages
 # a first run of the game generates are made once by the x86_64 Linux build
 # and handed to the macOS and Windows builds, as upstream's own release
 # workflow does. Windows x64 and ARM64: the curses frontend in the Windows
@@ -93,8 +93,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: aarch64-apple-darwin, runner: macos-15 }
-          - { target: x86_64-apple-darwin, runner: macos-15-intel }
+          # both on the Intel runner: arm64 runners were often not available
+          - { target: aarch64-apple-darwin, runner: macos-15-intel, arch: arm64 }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel, arch: x86_64 }
     runs-on: ${{ matrix.runner }}
     env:
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -110,7 +111,7 @@ jobs:
 
       - name: Build
         run: |
-          HELP_FROM="$RUNNER_TEMP/help" sh asciiverse/build.sh
+          CC_ARCH=${{ matrix.arch }} HELP_FROM="$RUNNER_TEMP/help" sh asciiverse/build.sh
           file src/froxcomposband
           otool -L src/froxcomposband
 

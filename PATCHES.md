@@ -121,8 +121,10 @@ only:
 - `asciiverse/froxcomposband` (new): the start script, for the av archive
   and the system packages; runs the game from the folder that holds `lib/`.
 - `asciiverse/build.sh`, `asciiverse/stage.sh`, `asciiverse/nfpm.yaml`
-  (new): static Linux build in Alpine, native macOS builds, the av
-  archive, and .deb/.rpm/.apk/Arch packages.
+  (new): static Linux build in Alpine, macOS builds (both architectures on
+  the Intel runner since v7.3.2-av.5, arm64 cross-built with
+  `configure --host`), the av archive, and .deb/.rpm/.apk/Arch
+  packages.
 - `asciiverse/macos-ncursesw-config` (new): stands in for the
   `ncursesw6-config` script that configure looks for and macOS lacks.
 - `asciiverse/autoconf-windows.h`, `asciiverse/win-pdcurses.sh` (new):

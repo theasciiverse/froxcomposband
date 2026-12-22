@@ -45,8 +45,15 @@ else
     NCURSES_CONFIG="$PWD/asciiverse/macos-ncursesw-config"; export NCURSES_CONFIG
   fi
 fi
-./configure --with-no-install --enable-curses --disable-x11 --disable-sdl --disable-win \
-  CPPFLAGS='-DUSE_PRIVATE_PATHS -DPRIVATE_USER_PATH=\"/var/tmp\"' LDFLAGS="$ldflags" >/dev/null
+# Both Mac architectures build on the Intel runner (CC_ARCH=arm64 there
+# is a cross build for configure)
+cc="cc${CC_ARCH:+ -arch $CC_ARCH}" host=""
+if [ "$(uname)" = Darwin ] && [ -n "${CC_ARCH:-}" ] && [ "$CC_ARCH" != "$(uname -m)" ]; then
+  case $CC_ARCH in arm64) host=--host=aarch64-apple-darwin ;; *) host=--host=$CC_ARCH-apple-darwin ;; esac
+fi
+[ "$(uname)" = Darwin ] || cc="${CC:-cc}"
+./configure $host --with-no-install --enable-curses --disable-x11 --disable-sdl --disable-win \
+  CC="$cc" CPPFLAGS='-DUSE_PRIVATE_PATHS -DPRIVATE_USER_PATH=\"/var/tmp\"' LDFLAGS="$ldflags" >/dev/null
 make clean >/dev/null
 make
 strip src/froxcomposband
