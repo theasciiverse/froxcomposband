@@ -21,15 +21,15 @@ if [ -n "${MSYSTEM:-}" ]; then
   # autoconf.h, and the objects are src/Makefile.src's lists plus main.c
   # and main-gcu.c. The help pages come from the Linux build (HELP_FROM).
   sh asciiverse/win-pdcurses.sh
-  pdc=$(cygpath -m "$PWD/build/pdcurses")
+  pdc=$(cygpath -m "$PWD/out-win/pdcurses")
   cp asciiverse/autoconf-windows.h src/autoconf.h
   printf '%s\n' 'include Makefile.src' \
     'OBJS = $(ANGFILES) $(ZFILES) $(CFILES) main.o main-gcu.o' \
     'froxcomposband.exe: $(OBJS)' \
     '	$(CC) $(LDFLAGS) -o $@ $(OBJS) $(LIBS)' \
     '%.o: %.c' \
-    '	$(CC) $(CFLAGS) -c -o $@ $<' > build/Makefile.win
-  make -C src -f ../build/Makefile.win -j"$(nproc)" froxcomposband.exe CC="${CC:-cc}" \
+    '	$(CC) $(CFLAGS) -c -o $@ $<' > out-win/Makefile.win
+  make -C src -f ../out-win/Makefile.win -j"$(nproc)" froxcomposband.exe CC="${CC:-cc}" \
     CFLAGS="-O2 -std=gnu11 -I. -DHAVE_CONFIG_H -DPDC_WIDE -DPDC_FORCE_UTF8 -I$pdc" \
     LDFLAGS=-static LIBS="$pdc/pdcurses.a" >/dev/null
   strip src/froxcomposband.exe

@@ -284,3 +284,4 @@ mk/buildsys.mk
 
 # Asciiverse packaging
 stage/
+out-win/

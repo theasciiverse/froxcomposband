@@ -223,6 +223,12 @@ static term_data data[MAX_TERM_DATA];
  * (Asciiverse: nor the Windows console edition, which draws through
  * PDCurses)
  */
+#if defined(WIN32_CONSOLE_MODE)
+/* Asciiverse: Windows has Sleep() in place of usleep(), as in Angband's
+ * own console code */
+__declspec(dllimport) void __stdcall Sleep(unsigned long);
+# define usleep(v) Sleep((v) / 1000)
+#endif
 #if defined(AMIGA) || defined(WIN32_CONSOLE_MODE)
 # undef USE_TPOSIX
 # undef USE_TERMIO
