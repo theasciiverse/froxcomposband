@@ -17,7 +17,8 @@
  */
 
 
-#if !defined(MACINTOSH) && !defined(WINDOWS) && !defined(ACORN)
+/* Asciiverse: the Windows console edition (WIN32_CONSOLE_MODE) has it too */
+#if !defined(MACINTOSH) && (!defined(WINDOWS) || defined(WIN32_CONSOLE_MODE)) && !defined(ACORN)
 
 
 /*
@@ -63,7 +64,8 @@ extern unsigned _stklen = 32768U;
 extern unsigned _ovrbuffer = 0x1500;
 #endif
 
-#ifdef PRIVATE_USER_PATH
+/* Asciiverse: only where it is called (SET_UID, never on Windows) */
+#if defined(PRIVATE_USER_PATH) && defined(SET_UID)
 
 /*
  * Create an ".angband/" directory in the users home directory.
@@ -114,6 +116,12 @@ static void create_user_dir(void)
  * to leave enough space for the path separator, directory, and
  * filenames.
  */
+#ifdef WIN32_CONSOLE_MODE
+/* Asciiverse: declared here to keep <windows.h> out of this file */
+__declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *,
+	char *, unsigned long);
+#endif
+
 static void init_stuff(void)
 {
 	char configpath[512];
@@ -133,6 +141,25 @@ static void init_stuff(void)
 	my_strcpy(configpath, DEFAULT_CONFIG_PATH, sizeof(configpath));
 	my_strcpy(libpath, DEFAULT_LIB_PATH, sizeof(libpath));
 	my_strcpy(datapath, DEFAULT_DATA_PATH, sizeof(datapath));
+
+#ifdef WIN32_CONSOLE_MODE
+	/*
+	 * Asciiverse: the Windows console edition reads its data from the lib
+	 * folder beside the .exe, wherever it is started from.
+	 */
+	{
+		char exe[512];
+		char *slash;
+		unsigned long n = GetModuleFileNameA(NULL, exe, sizeof(exe));
+
+		if (n > 0 && n < sizeof(exe) && (slash = strrchr(exe, '\\'))) {
+			slash[1] = '\0';
+			strnfmt(libpath, sizeof(libpath), "%slib\\", exe);
+			my_strcpy(configpath, libpath, sizeof(configpath));
+			my_strcpy(datapath, libpath, sizeof(datapath));
+		}
+	}
+#endif
 
 	/* Make sure they're terminated */
 	configpath[511] = '\0';

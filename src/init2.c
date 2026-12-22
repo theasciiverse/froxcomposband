@@ -322,6 +322,16 @@ static void private_user_base(char *buf, int max)
     struct passwd *pw;
 #endif
 
+#ifdef WIN32_CONSOLE_MODE
+    /* Asciiverse: the console edition keeps the player's files in
+     * %APPDATA%\FroxComposband, not in the install folder, which av
+     * replaces on updates */
+    if (appdata && appdata[0])
+    {
+        path_build(buf, max, appdata, VERSION_NAME);
+        return;
+    }
+#endif
 #if defined(WINDOWS) || defined(_WIN32)
     /* The install directory already is the game folder (whatever it is
      * named), so user data goes straight into <install>\save, <install>

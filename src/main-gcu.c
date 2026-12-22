@@ -220,8 +220,10 @@ static term_data data[MAX_TERM_DATA];
 
 /*
  * Hack -- Amiga uses "fake curses" and cannot do any of this stuff
+ * (Asciiverse: nor the Windows console edition, which draws through
+ * PDCurses)
  */
-#if defined(AMIGA)
+#if defined(AMIGA) || defined(WIN32_CONSOLE_MODE)
 # undef USE_TPOSIX
 # undef USE_TERMIO
 # undef USE_TCHARS

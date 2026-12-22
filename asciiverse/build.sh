@@ -14,6 +14,28 @@
 # configure only finds curses through an ncursesw*-config script; macOS has
 # none, so asciiverse/macos-ncursesw-config stands in for one there.
 set -eu
+if [ -n "${MSYSTEM:-}" ]; then
+  # Windows (MSYS2): the curses frontend in the Windows console through
+  # PDCurses (asciiverse/win-pdcurses.sh), WIN32_CONSOLE_MODE, linked
+  # statically. No configure: asciiverse/autoconf-windows.h is its
+  # autoconf.h, and the objects are src/Makefile.src's lists plus main.c
+  # and main-gcu.c. The help pages come from the Linux build (HELP_FROM).
+  sh asciiverse/win-pdcurses.sh
+  pdc=$(cygpath -m "$PWD/build/pdcurses")
+  cp asciiverse/autoconf-windows.h src/autoconf.h
+  printf '%s\n' 'include Makefile.src' \
+    'OBJS = $(ANGFILES) $(ZFILES) $(CFILES) main.o main-gcu.o' \
+    'froxcomposband.exe: $(OBJS)' \
+    '	$(CC) $(LDFLAGS) -o $@ $(OBJS) $(LIBS)' \
+    '%.o: %.c' \
+    '	$(CC) $(CFLAGS) -c -o $@ $<' > build/Makefile.win
+  make -C src -f ../build/Makefile.win -j"$(nproc)" froxcomposband.exe CC="${CC:-cc}" \
+    CFLAGS="-O2 -std=gnu11 -I. -DHAVE_CONFIG_H -DPDC_WIDE -DPDC_FORCE_UTF8 -I$pdc" \
+    LDFLAGS=-static LIBS="$pdc/pdcurses.a" >/dev/null
+  strip src/froxcomposband.exe
+  bash scripts/release/apply-generated-help.sh "$HELP_FROM"
+  exit 0
+fi
 if [ -f /etc/alpine-release ]; then
   apk add --no-cache build-base bash ncurses-dev ncurses-static >/dev/null
   ldflags="-static"

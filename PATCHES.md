@@ -87,6 +87,33 @@ its pages (`HELP_FROM`, `scripts/release/apply-generated-help.sh`), as
 upstream's release workflow does. The helper script runs the game under
 `timeout`, which macOS runners lack, so a run there made no pages.
 
+## Windows (since v7.3.2-av.5)
+
+Windows x64 and ARM64 get the terminal version, not upstream's graphical
+`main-win.c`: the curses frontend drawing in the Windows console through
+PDCurses 3.9 (`asciiverse/win-pdcurses.sh`, pinned, wide characters and
+UTF-8), built in MSYS2 (UCRT64 gcc for x64, CLANGARM64 clang for ARM64)
+and linked statically. There is no configure run: the build script puts
+`asciiverse/autoconf-windows.h` in place as `src/autoconf.h` (only what
+MinGW and PDCurses have, plus `WIN32_CONSOLE_MODE`, `USE_PRIVATE_PATHS`
+and a `PRIVATE_USER_PATH`) and compiles the object lists of
+`src/Makefile.src` with `main.c` and `main-gcu.c`. The help pages come
+from the Linux build, as for macOS. The archive is a zip with
+`froxcomposband.exe` beside `lib\`. Code changes, each for this edition
+only:
+
+- `src/main.c`: its `main()` is compiled under `WINDOWS` when
+  `WIN32_CONSOLE_MODE` is set; `init_stuff()` takes the `lib` folder
+  beside the `.exe` (`GetModuleFileNameA()`), wherever the game is
+  started from; `create_user_dir()`, called only with `SET_UID` (never
+  on Windows), is compiled only then.
+- `src/main-gcu.c`: no Unix terminal driver (termios, termio, tchars), as
+  on the Amiga; PDCurses handles the console.
+- `src/init2.c`: the player's files (saves, scores, bones, the data
+  cache) go to `%APPDATA%\FroxComposband`, not into the install folder
+  as upstream's Windows code does, since av replaces that folder on
+  updates.
+
 ## Packaging
 
 - `asciiverse/froxcomposband` (new): the start script, for the av archive
@@ -96,6 +123,8 @@ upstream's release workflow does. The helper script runs the game under
   archive, and .deb/.rpm/.apk/Arch packages.
 - `asciiverse/macos-ncursesw-config` (new): stands in for the
   `ncursesw6-config` script that configure looks for and macOS lacks.
+- `asciiverse/autoconf-windows.h`, `asciiverse/win-pdcurses.sh` (new):
+  the Windows build's `autoconf.h` and its PDCurses.
 - `asciiverse/COPYING` (new): the repository has no licence file; this
   quotes the Moria/Angband notice its sources carry.
 - `asciiverse/record-preview.py` (new): records the catalog preview.
@@ -107,6 +136,6 @@ upstream's release workflow does. The helper script runs the game under
 
 ## Not changed
 
-- No graphical front ends (X11, SDL, Cocoa) and no Windows build.
+- No graphical front ends (X11, SDL, Cocoa, `main-win.c`).
 - Licence: the Moria/Angband notice, free to share but not for profit,
   hence `LicenseRef-Free-Noncommercial`.
