@@ -108,7 +108,8 @@ only:
   started from; `create_user_dir()`, called only with `SET_UID` (never
   on Windows), is compiled only then.
 - `src/main-gcu.c`: no Unix terminal driver (termios, termio, tchars), as
-  on the Amiga; PDCurses handles the console.
+  on the Amiga; PDCurses handles the console. `usleep()` goes through
+  `Sleep()`, as in Angband's own console code.
 - `src/init2.c`: the player's files (saves, scores, bones, the data
   cache) go to `%APPDATA%\FroxComposband`, not into the install folder
   as upstream's Windows code does, since av replaces that folder on
