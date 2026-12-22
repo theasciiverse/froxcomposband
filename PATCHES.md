@@ -99,7 +99,8 @@ MinGW and PDCurses have, plus `WIN32_CONSOLE_MODE`, `USE_PRIVATE_PATHS`
 and a `PRIVATE_USER_PATH`) and compiles the object lists of
 `src/Makefile.src` with `main.c` and `main-gcu.c`. The help pages come
 from the Linux build, as for macOS. The archive is a zip with
-`froxcomposband.exe` beside `lib\`. Code changes, each for this edition
+`froxcomposband.exe` beside `lib\`; the build works in `out-win/` (a
+file named `build` is tracked here). Code changes, each for this edition
 only:
 
 - `src/main.c`: its `main()` is compiled under `WINDOWS` when
